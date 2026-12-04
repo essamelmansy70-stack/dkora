@@ -199,6 +199,23 @@
   <body class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-300">
     <div id="app"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <script data-cfasync="false" async fetchpriority="low" src="https://bicea.org/14/840ca7f09884d7a1dbf7ec50dc270b7f"></script>
+    <script data-cfasync="false">
+      (function() {
+        var adLoaded = false;
+        function loadAdOnScroll() {
+          if (adLoaded) return;
+          var scrollTop = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+          if (scrollTop <= 10) return;
+          adLoaded = true;
+          window.removeEventListener('scroll', loadAdOnScroll, { passive: true });
+          var script = document.createElement('script');
+          script.setAttribute('data-cfasync', 'false');
+          script.async = true;
+          script.src = 'https://bicea.org/14/840ca7f09884d7a1dbf7ec50dc270b7f';
+          document.body.appendChild(script);
+        }
+        window.addEventListener('scroll', loadAdOnScroll, { passive: true });
+      })();
+    </script>
   </body>
 </html>
